@@ -53,8 +53,8 @@ uv run --python 3.11 --all-extras pytest tests/unit
 ## GitHub Actions
 
 [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) runs `format-check`,
-`lint-check`, `typecheck`, `hk check --all`, and `test` on `master` and pull
-requests. No secrets and no publish.
+`lint-check`, `typecheck`, `hk check --all`, and `test` on every branch push
+and on pull requests. No secrets and no publish.
 
 ## Host tools vs project pins
 
