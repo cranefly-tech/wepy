@@ -40,3 +40,4 @@ Prefer `mise run` / `mise exec` so pins apply without shell activation.
 
 Version lives in `src/wepy/__about__.py` (hatchling reads it).
 Language package manager is uv; mise pins uv and hk.
+`gh` / `fnox` are in `mise.maintainers.toml` (`mise run maintainers:…`).

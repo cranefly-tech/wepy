@@ -1,0 +1,9 @@
+# Dependabot version bumps for onboarded workflows also regenerate
+# .github/workflows/actions.lock in the same PR.
+# https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/auto-update-actions
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

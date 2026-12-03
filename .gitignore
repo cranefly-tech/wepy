@@ -298,3 +298,9 @@ _tmp
 # mise machine-local overrides
 .mise.local.toml
 mise.local.toml
+mise.*.local.toml
+.miserc.local.toml
+
+# fnox machine-local secret values / host catalog overlay
+fnox.local.toml
+.fnox.local.toml

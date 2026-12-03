@@ -70,3 +70,13 @@ run = "uv run --all-extras --python 3.13 pytest --durations=0 -s -o log_cli=true
 [tasks.clean]
 description = "Remove __pycache__ directories"
 run = "python3 .tasks/clean.py"
+
+# Wrappers so `mise run maintainers:…` works without MISE_ENV.
+# Real pins, secrets grant, and commands live in mise.maintainers.toml.
+[tasks."maintainers:preload"]
+description = "Install gh extensions for Actions lockfiles (needs GH_TOKEN)"
+run = "mise -E maintainers run maintainers:_preload"
+
+[tasks."maintainers:lock-actions"]
+description = "Regenerate GitHub Actions dependency lockfile (needs GH_TOKEN)"
+run = "mise -E maintainers run maintainers:_lock-actions"

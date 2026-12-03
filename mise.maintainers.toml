@@ -1,0 +1,34 @@
+# Maintainer-only tools and tasks. Loaded with `mise -E maintainers`
+# (wrappers in mise.toml call that so `mise run maintainers:…` still works).
+#
+# GH_TOKEN is not an [env] value: that would inject it into every task and
+# `mise env`. Grant it per task with `secrets = ["GH_TOKEN"]` so mise fetches
+# it from fnox only for that process.
+# Docs: https://mise.jdx.dev/environments/secrets/fnox.html
+#
+# Requires mise >= 2026.10.4 (task `secrets`) and fnox on PATH or below.
+
+min_version = "2026.10.4"
+
+[settings]
+experimental = true
+
+[tools]
+gh = "2.106.0"
+fnox = "1.51.0"
+
+[secrets.fnox]
+# Default fnox profile. Secret *names* are in ./fnox.toml; values are not.
+
+[tasks."maintainers:_preload"]
+hide = true
+description = "Install gh-actions-lock extension"
+secrets = ["GH_TOKEN"]
+# Idempotent: install, or upgrade if the extension is already present.
+run = "gh extension install github/gh-actions-lock || gh extension upgrade actions-lock"
+
+[tasks."maintainers:_lock-actions"]
+hide = true
+description = "Write GitHub Actions workflow lockfile"
+secrets = ["GH_TOKEN"]
+run = "gh actions-lock --no-interactive"

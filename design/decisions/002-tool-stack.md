@@ -14,6 +14,9 @@ manager, a language package manager, thin tasks, and git hooks.
 
 - **EditorConfig**: root `.editorconfig` with LF + final newline.
 - **mise**: `mise.toml` pins `uv` and `hk` and holds thin tasks.
+  Maintainer-only `gh` / `fnox` and Actions lockfile tasks live in
+  `mise.maintainers.toml` (`mise -E maintainers`).
+  `GH_TOKEN` is a per-task fnox grant (`secrets = ["GH_TOKEN"]`), not `[env]`.
 - **uv**: Python package manager, lockfile, and `uv build`.
 - **hk**: `hk.pkl` — trailing whitespace and final newline only; do not
   reflow Markdown or Org. `mise run preload` → `hk install`.

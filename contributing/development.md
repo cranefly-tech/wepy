@@ -56,10 +56,28 @@ uv run --python 3.11 --all-extras pytest tests/unit
 `lint-check`, `typecheck`, `hk check --all`, and `test` on every branch push
 and on pull requests. No secrets and no publish.
 
+Workflow action pins live in [`.github/workflows/actions.lock`](../.github/workflows/actions.lock)
+(machine-generated; do not edit by hand).
+[`.github/workflows/verify-lockfile.yml`](../.github/workflows/verify-lockfile.yml)
+checks that file on the same triggers.
+Dependabot (`github-actions` in [`.github/dependabot.yml`](../.github/dependabot.yml))
+bumps action versions and regenerates matching lockfile entries.
+
+Maintainer regenerate: `mise run maintainers:preload` then
+`mise run maintainers:lock-actions`.
+`gh actions-lock` may rewrite `uses:` tags to a full semver (for example
+`actions/checkout@v7` → `actions/checkout@v7.0.1`).
+Those tasks grant `GH_TOKEN` from fnox
+([`mise.maintainers.toml`](../mise.maintainers.toml)).
+Do not declare `GH_TOKEN` in this clone’s [`fnox.toml`](../fnox.toml); the
+host catalog (`~/.config/fnox/config.toml`) or gitignored `fnox.local.toml`
+supplies it. Needs mise ≥ 2026.10.4.
+
 ## Host tools vs project pins
 
 - **`.bootstrap/host-tools.conf`**: required host tools (`git`, `mise`).
 - **`mise.toml` `[tools]`**: `uv`, `hk`. Python versions come from uv.
+- **`mise.maintainers.toml`**: `gh`, `fnox`; `maintainers:*` tasks.
 
 ## Version
 
@@ -75,6 +93,7 @@ Tag `vB.R.G` to match (Growth Versioning, salotz RFC 002).
 ## Do not commit
 
 - `.local/`
-- `.mise.local.toml` / `mise.local.toml`
+- `.mise.local.toml` / `mise.local.toml` / `mise.*.local.toml`
+- `fnox.local.toml`
 - `.venv/`, `dist/`
 - editor backups (`*~`)

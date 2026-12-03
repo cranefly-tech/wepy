@@ -1,0 +1,7 @@
+#:schema https://fnox.jdx.dev/schema.json
+# Present so mise `[secrets.fnox]` can start from this clone.
+# Do not declare GH_TOKEN here: a closer definition replaces the host catalog.
+# Host catalog (bimker → ~/.config/fnox/config.toml) supplies GH_TOKEN.
+
+root = true
+if_missing = "error"
