@@ -1,0 +1,72 @@
+# Project tools and thin tasks. Usage: contributing/development.md.
+
+[tools]
+# Language package manager. Python versions come from uv, not mise.
+uv = "0.9.11"
+hk = "1.58.1"
+
+[env]
+HK_MISE = "1"
+
+[tasks.host-tool-check]
+description = "Check host tools from .bootstrap/host-tools.conf (no installs)"
+run = "sh .bootstrap/host-tool-check"
+
+[tasks.preload]
+description = "Install hk git hooks for this clone"
+run = "hk install"
+
+[tasks.clean-preload]
+description = "Remove hk hooks (reinstall via mise run preload)"
+run = "hk uninstall || true"
+
+[tasks.build]
+description = "Build sdist and wheel"
+run = "uv build"
+
+[tasks.format]
+description = "Format with black"
+run = "uv run black src tests sphinx/conf.py"
+
+[tasks.format-check]
+description = "Check black formatting"
+run = "uv run black --check src tests sphinx/conf.py"
+
+[tasks.lint-fix]
+description = "isort + ruff --fix"
+run = [
+  "uv run isort src tests sphinx/conf.py",
+  "uv run ruff check --fix src tests sphinx/conf.py",
+]
+
+[tasks.lint-check]
+description = "isort + ruff check (no writes)"
+run = [
+  "uv run isort --check src tests sphinx/conf.py",
+  "uv run ruff check src tests sphinx/conf.py",
+]
+
+[tasks.typecheck]
+description = "mypy on src"
+run = "uv run mypy src"
+
+[tasks.test]
+description = "Unit tests (Python 3.13)"
+run = "uv run --all-extras --python 3.13 pytest tests/unit"
+
+[tasks.test-comprehensive]
+description = "Unit tests on Python 3.11–3.14"
+run = [
+  "uv run --all-extras --python 3.11 pytest tests/unit",
+  "uv run --all-extras --python 3.12 pytest tests/unit",
+  "uv run --all-extras --python 3.13 pytest tests/unit",
+  "uv run --all-extras --python 3.14 pytest tests/unit",
+]
+
+[tasks.test-integration]
+description = "Integration tests (Python 3.13)"
+run = "uv run --all-extras --python 3.13 pytest --durations=0 -s -o log_cli=true --log-cli-level=INFO tests/integration"
+
+[tasks.clean]
+description = "Remove __pycache__ directories"
+run = "python3 .tasks/clean.py"

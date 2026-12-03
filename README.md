@@ -30,6 +30,23 @@ integrated for the most common of use cases, i.e. molecular dynamics.
 
 This allows freedom for fast development of new methods.
 
+## Declarations
+
+Project declarations per
+[RFC 014](https://github.com/salotz/rfcs/tree/master/rfcs/salotz.014_project-declarations).
+
+| topic              | stance      |
+|--------------------|-------------|
+| lifecycle phase    | incubating  |
+| maintenance intent | best-effort |
+| authorship         | mixed       |
+| contributions      | limited     |
+| support            | none        |
+
+2.0 is a breakage beta (`2.0.0b0`). The library core is long-lived research
+code; current layout and tooling work is AI-assisted. See
+[contributing/](contributing/) if you want to send a small patch.
+
 ## Installation
 
 Also see: [Installation Instructions](info/installation.org)
@@ -54,9 +71,3 @@ Samuel D. Lotz, Nazanin Donyapour, Alex Dickson, Tom Dixon, Nicole Roussey, & Ro
 Accompanying journal article:
 
 - [ACS Omega](https://pubs.acs.org/doi/abs/10.1021/acsomega.0c03892) article
-
-
-
-
-
-
