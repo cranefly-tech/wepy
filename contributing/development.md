@@ -56,6 +56,13 @@ uv run --python 3.11 --all-extras pytest tests/unit
 `lint-check`, `typecheck`, `hk check --all`, and `test` on every branch push
 and on pull requests. No secrets and no publish.
 
+[`.github/workflows/website-ci.yml`](../.github/workflows/website-ci.yml)
+builds the Astro landing site (`website/`) on those same triggers when that
+tree changes. It never deploys.
+
+[`.github/workflows/website-deploy.yml`](../.github/workflows/website-deploy.yml)
+publishes `website/dist` to GitHub Pages on push to `master` only.
+
 Workflow action pins live in [`.github/workflows/actions.lock`](../.github/workflows/actions.lock)
 (machine-generated; do not edit by hand).
 [`.github/workflows/verify-lockfile.yml`](../.github/workflows/verify-lockfile.yml)

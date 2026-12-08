@@ -49,3 +49,23 @@ Do not enable Pitchfork shell auto-start. Agents do not start the daemon unless 
 | `public/` | Favicon |
 
 Sphinx docs are **not** built here. Link out to the existing documentation host.
+
+## GitHub Actions
+
+[`.github/workflows/website-ci.yml`](../../.github/workflows/website-ci.yml)
+runs `npm ci` + `npm run build` (Node 24.20.0) on every branch and pull request
+that touches `website/`. It never deploys.
+
+[`.github/workflows/website-deploy.yml`](../../.github/workflows/website-deploy.yml)
+is scheduled only on push to `master`.
+
+One-time on the GitHub repo:
+
+1. **Settings → Pages → Source = GitHub Actions**
+2. **Settings → Environments → github-pages → Deployment branches** — allow `master`
+3. **Settings → Pages → Custom domain** = `wepy.dev` when DNS is ready (A/ALIAS/CNAME per GitHub’s Pages docs)
+
+Do not set an Astro `base` path. Canonical URL is `https://wepy.dev` in
+[`astro.config.mjs`](../astro.config.mjs).
+Do not deploy from a local `ghp-import` or a `gh-pages` branch.
+Branch/PR previews are out of scope; they would share this Pages site.
