@@ -1,0 +1,108 @@
+---
+import WalkerField from '../components/WalkerField.astro';
+import Logo from '../components/Logo.astro';
+import Site from '../layouts/Site.astro';
+import { LINKS, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+---
+
+<Site title={SITE_TITLE} description={SITE_DESCRIPTION}>
+	<section class="hero">
+		<div class="wrap hero-grid">
+			<div>
+				<p class="kicker">Weighted Ensemble Python</p>
+				<div style="display:flex; align-items:center; gap:1rem; margin-bottom:1rem;">
+					<Logo size={88} />
+					<h1>Simple things simple.<br />Complicated things possible.</h1>
+				</div>
+				<p class="lede">
+					A modular Python framework for weighted ensemble (WE) simulations.
+					Clone walkers into the rare regions you care about, merge the rest,
+					and keep the statistics exact.
+				</p>
+				<div class="cta">
+					<a class="btn btn-primary" href={LINKS.docs}>Read the docs</a>
+					<a class="btn btn-ghost" href={LINKS.github}>Source on GitHub</a>
+				</div>
+			</div>
+			<WalkerField />
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="wrap">
+			<div class="section-head">
+				<h2>Rare events, without biasing the physics</h2>
+				<p class="muted">
+					Weighted ensemble runs many parallel trajectories (“walkers”) with
+					weights for their likelihood. Resampling clones interesting walkers
+					and merges others so you spend compute where the story is, not where
+					the system already lives. The procedure is statistically exact:
+					expectation values stay unbiased.
+				</p>
+			</div>
+			<ul class="tiles">
+				<li class="tile">
+					<h3>WExplore</h3>
+					<p>Hierarchical Voronoi resampling that discovers new regions as the ensemble explores.</p>
+				</li>
+				<li class="tile">
+					<h3>REVO</h3>
+					<p>Resampling Ensembles by Variance Optimization — clone for diversity, not just a progress coordinate.</p>
+				</li>
+				<li class="tile">
+					<h3>OpenMM MD</h3>
+					<p>First-class GPU molecular dynamics through <a href={LINKS.openmm}>OpenMM</a>, plus a loosely coupled runner API.</p>
+				</li>
+				<li class="tile">
+					<h3>WepyHDF5</h3>
+					<p>A purpose-built HDF5 layout and library for WE datasets, queryable from Python.</p>
+				</li>
+				<li class="tile">
+					<h3>Analysis</h3>
+					<p>Free energy profiles, rates, observables, linear trajectories out of clone–merge trees, multi-run aggregation.</p>
+				</li>
+				<li class="tile">
+					<h3>All Python</h3>
+					<p>No ad-hoc config dialects. Expert-friendly framework: extend the pieces, keep the MD defaults tight.</p>
+				</li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="section install">
+		<div class="wrap install-panel">
+			<div>
+				<h2>Install</h2>
+				<p class="muted">
+					Python library (<code>wepy</code>, <code>wepy_tools</code>). Not a
+					shippable CLI. 2.0 is a breakage beta.
+				</p>
+				<p>
+					<a href={LINKS.pypi}>PyPI</a>
+					·
+					<a href={`${LINKS.docs}`}>Installation in the docs</a>
+				</p>
+			</div>
+			<pre class="snippet"><code><span class="cm"># library</span>
+<span class="cmd">pip install wepy</span>
+
+<span class="cm"># OpenMM and MD extras</span>
+<span class="cmd">pip install 'wepy[md]'</span></code></pre>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="wrap">
+			<div class="section-head">
+				<h2>Cite</h2>
+				<p class="cite-box">
+					Lotz et al.,
+					<a href={LINKS.paper}>Wepy: A Flexible Software Framework for Simulating Rare Events with Weighted Ensemble Resampling</a>,
+					ACS Omega (2020).
+					Software archive:
+					<a href={LINKS.zenodo}>10.5281/zenodo.3973431</a>.
+				</p>
+			</div>
+		</div>
+	</section>
+</Site>

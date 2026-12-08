@@ -1,0 +1,19 @@
+---
+import { LINKS, SITE_TITLE } from '../consts';
+import Logo from './Logo.astro';
+---
+
+<header class="site-header">
+	<nav class="wrap">
+		<a class="brand" href="/">
+			<Logo size={28} />
+			{SITE_TITLE}
+		</a>
+		<div class="nav-links">
+			<a href={LINKS.docs}>Docs</a>
+			<a href={LINKS.github}>GitHub</a>
+			<a href={LINKS.pypi}>PyPI</a>
+			<a href={LINKS.paper}>Paper</a>
+		</div>
+	</nav>
+</header>

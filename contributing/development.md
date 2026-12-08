@@ -79,6 +79,12 @@ supplies it. Needs mise ≥ 2026.10.4.
 - **`mise.toml` `[tools]`**: `uv`, `hk`. Python versions come from uv.
 - **`mise.maintainers.toml`**: `gh`, `fnox`; `maintainers:*` tasks.
 
+## Landing site
+
+The Astro landing page lives in [`website/`](../website/). It is not the Sphinx docs.
+From that directory: `mise install && mise run preload`, then `mise run dev`.
+See [`website/contributing/development.md`](../website/contributing/development.md).
+
 ## Version
 
 Edit `src/wepy/__about__.py`. Hatchling reads it for the wheel.
